@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Bacha ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      width: 90%;
+      max-width: 360px;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 { color: #b3003b; }
+    h2 { color: #66001f; font-weight: normal; }
+
+    .glow {
+      color: #ff0055;
+      font-weight: bold;
+      text-shadow: 0 0 8px #ff4d79, 0 0 18px #ff99b3;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { text-shadow: 0 0 5px #ff4d79; }
+      50% { text-shadow: 0 0 25px #ffc2d1; }
+      100% { text-shadow: 0 0 5px #ff4d79; }
+    }
+
+    .gif {
+      width: 100%;
+      border-radius: 15px;
+      margin: 15px 0;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yes { background: #ff3366; color: white; }
+    #no {
+      position: absolute;
+      background: #aaa;
+      color: white;
+      left: 120px;
+      top: 50px;
+    }
+
+    #lovePage { display: none; }
+
+    #confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- PAGE 1 -->
+<div class="card" id="questionPage">
+  <h1>Malaika ❤️</h1>
+
+  <img class="gif"
+    src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif">
+
+  <h2 id="questionText">
+    Mera Bacha,<br>
+    Kia ap <span class="glow">Abubakar</span> ko piyar karti hain? 🥹
+  </h2>
+
+  <div class="buttons">
+    <button id="yes">Yes ❤️</button>
+    <button id="no">No 💔</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card" id="lovePage">
+  <h1>Surprise for you 🎁</h1>
+
+  <div id="giftBox">
+    <img src="https://media.giphy.com/media/3o6ZtpxSZbQRRnwCKQ/giphy.gif" width="200">
+    <p>(Tap the box 👆)</p>
+  </div>
+
+  <div id="surpriseContent" style="display:none;">
+    <h1>Yeh lo Uuuuummmmahhh 😘💋</h1>
+    <img id="catGif" class="gif">
+    <h2>I love you more ❤️</h2>
+  </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/13/audio_4c3b8c1c6b.mp3">
+</audio>
+
+<audio id="kissSound">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5a8e0c2b8a.mp3">
+</audio>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const qPage = document.getElementById("questionPage");
+  const lPage = document.getElementById("lovePage");
+  const music = document.getElementById("bgMusic");
+  const kiss = document.getElementById("kissSound");
+
+  const giftBox = document.getElementById("giftBox");
+  const surprise = document.getElementById("surpriseContent");
+  const catGif = document.getElementById("catGif");
+  const questionText = document.getElementById("questionText");
+
+  const questions = [
+    "Kia ap Abubakar ko piyar karti hain? 🥹",
+    "Soch lo dobara… Abubakar bohat acha hai 😌",
+    "Thora sa bhi piyar? 🥺",
+    "Dil se jawab dena ❤️",
+    "Ab to YES hi banta hai 😏",
+    "Bacha please… YES ❤️"
+  ];
+
+  const catGifs = [
+    "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif",
+    "https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif",
+    "https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif",
+    "https://media.giphy.com/media/12PA1eI8FBqEBa/giphy.gif"
+  ];
+
+  let step = 0;
+
+  function moveNo() {
+    noBtn.style.left = Math.random() * 200 + "px";
+    noBtn.style.top = Math.random() * 80 + "px";
+
+    if (step < questions.length) {
+      questionText.innerHTML =
+        "Mera Bacha,<br>" +
+        questions[step].replace("Abubakar","<span class='glow'>Abubakar</span>");
+      step++;
+    }
+  }
+
+  noBtn.addEventListener("mouseover", moveNo);
+  noBtn.addEventListener("click", moveNo);
+
+  yesBtn.addEventListener("click", () => {
+    qPage.style.display = "none";
+    lPage.style.display = "block";
+    music.play();
+  });
+
+  giftBox.addEventListener("click", () => {
+    giftBox.style.display = "none";
+    surprise.style.display = "block";
+    catGif.src = catGifs[Math.floor(Math.random() * catGifs.length)];
+    kiss.play();
+    launchConfetti();
+  });
+
+  // CONFETTI
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  function launchConfetti() {
+    for (let i = 0; i < 150; i++) {
+      ctx.fillStyle = `hsl(${Math.random()*360},100%,50%)`;
+      ctx.fillRect(Math.random()*canvas.width, Math.random()*canvas.height, 6, 6);
+    }
+    setTimeout(() => ctx.clearRect(0,0,canvas.width,canvas.height), 1200);
+  }
+</script>
+
+</body>
+</html>
